@@ -13,6 +13,7 @@ public class Cliente implements Serializable {
     private boolean moroso;
 
     public Cliente(String nombreCompleto, String telefono, String direccion, String nif, boolean moroso) {
+
         this.nombreCompleto = nombreCompleto;
         this.telefono = telefono;
         this.direccion = direccion;

@@ -1,14 +1,12 @@
-/*
-Crea una aplicación que almacene como objetos en un fichero clientes.dat los datos básicos de los clientes como son el nombre completo (String), teléfono (String), dirección (String), nif (String) y moroso (boolean). La aplicación debe contar con los siguientes métodos:
-- Uno para introducir en el fichero anterior los datos de los clientes que se pedirán por teclado y se irán añadiendo al fichero.
-- Uno para visualizar los datos que contiene el fichero.
-- Uno que saque el listado de clientes morosos.
+//Crea una aplicación que almacene como objetos en un fichero clientes.dat los datos básicos de los clientes como son el nombre completo (String), teléfono (String), dirección (String), nif (String) y moroso (boolean). La aplicación debe contar con los siguientes métodos:
+//- Uno para introducir en el fichero anterior los datos de los clientes que se pedirán por teclado y se irán añadiendo al fichero.
+//- Uno para visualizar los datos que contiene el fichero.
+//- Uno que saque el listado de clientes morosos.
+//
+//Cada vez que se ejecute el programa, el contenido del fichero se cargará en la aplicación.
 
-Cada vez que se ejecute el programa, el contenido del fichero se cargará en la aplicación.
-*/
 package practica11;
 
-import java.io.EOFException;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -24,6 +22,7 @@ public class Main {
     private static final String FICHERO = "clientes.dat";
 
     public static List<Cliente> cargarClientes() {
+
         List<Cliente> clientes = new ArrayList<>();
         File fichero = new File(FICHERO);
         if (!fichero.exists()) {
@@ -33,8 +32,6 @@ public class Main {
             while (true) {
                 clientes.add((Cliente) entrada.readObject());
             }
-        } catch (EOFException e) {
-            return clientes;
         } catch (IOException | ClassNotFoundException e) {
             System.out.println("Error al leer el fichero: " + e.getMessage());
         }
@@ -42,6 +39,7 @@ public class Main {
     }
 
     public static void guardarClientes(List<Cliente> clientes) {
+
         try (ObjectOutputStream salida = new ObjectOutputStream(new FileOutputStream(FICHERO))) {
             for (Cliente cliente : clientes) {
                 salida.writeObject(cliente);
@@ -52,6 +50,7 @@ public class Main {
     }
 
     public static void introducirClientes(List<Cliente> clientes, Scanner teclado) {
+
         String continuar;
         do {
             System.out.print("Nombre completo: ");
@@ -72,6 +71,7 @@ public class Main {
     }
 
     public static void visualizarClientes(List<Cliente> clientes) {
+
         if (clientes.isEmpty()) {
             System.out.println("No hay clientes en el fichero.");
             return;
@@ -82,6 +82,7 @@ public class Main {
     }
 
     public static void listarMorosos(List<Cliente> clientes) {
+
         boolean hayMorosos = false;
         for (Cliente cliente : clientes) {
             if (cliente.isMoroso()) {
@@ -95,6 +96,7 @@ public class Main {
     }
 
     public static void main(String[] args) {
+
         Scanner teclado = new Scanner(System.in);
         List<Cliente> clientes = cargarClientes();
         int opcion;
